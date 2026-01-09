@@ -1,0 +1,9 @@
+{
+  "name": "KetoMax AI",
+  "description": "A comprehensive AI-powered keto diet and wellness assistant featuring meal tracking, fasting timers, personalized macros, and tailored exercises.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
