@@ -106,13 +106,13 @@ const AIHealthChat: React.FC<AIHealthChatProps> = ({ profile, dailyLog }) => {
   };
 
   const rotatingSuggestions = [
-    "What should I eat for breakfast?",
-    "How many carbs in Egusi?",
+    "Keto breakfast ideas?",
+    "How many carbs in an avocado?",
     "Why am I tired on keto?",
-    "Suggest a Nigerian keto meal",
+    "Quick keto snacks",
     "How much water should I drink?",
     "Help me break a plateau",
-    "Is pounded yam keto-friendly?"
+    "Is peanut butter keto-friendly?"
   ];
 
   const filteredMessages = useMemo(() => {
@@ -204,6 +204,7 @@ const AIHealthChat: React.FC<AIHealthChatProps> = ({ profile, dailyLog }) => {
                   <button onClick={() => copyToClipboard(msg.text)} className="text-[10px] text-gray-300">
                     <i className="fa-solid fa-copy"></i>
                   </button>
+                  {/* Fix: Use msg.id instead of non-existent id to fix the "Cannot find name 'id'" error on line 207 */}
                   <button onClick={() => togglePin(msg.id)} className={`text-[10px] ${msg.isPinned ? 'text-amber' : 'text-gray-300'}`}>
                     <i className="fa-solid fa-thumbtack"></i>
                   </button>

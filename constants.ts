@@ -1,31 +1,12 @@
 
 import { Recipe, Exercise } from './types';
-import { NIGERIAN_RECIPES, NIGERIAN_FOOD_DATABASE } from './nigerianData';
+import { KETO_RECIPES, KETO_FOOD_DATABASE } from './ketoData';
 
 export const MOCK_RECIPES: Recipe[] = [
-  ...NIGERIAN_RECIPES,
-  {
-    id: '2',
-    title: 'Avocado & Egg Salad',
-    image: 'https://picsum.photos/seed/salad/400/300',
-    prepTime: 10,
-    difficulty: 'Easy',
-    calories: 450,
-    fat: 38,
-    protein: 18,
-    carbs: 8,
-    netCarbs: 3,
-    category: 'Breakfast',
-    ingredients: [
-      { name: 'Avocado', amount: '1 whole', baseQuantity: 1, unit: 'whole' },
-      { name: 'Eggs', amount: '2 large', baseQuantity: 2, unit: 'pcs' },
-      { name: 'Olive Oil', amount: '1 tbsp', baseQuantity: 1, unit: 'tbsp' }
-    ],
-    instructions: ['Boil eggs.', 'Mash avocado.', 'Combine with salt and pepper.']
-  }
+  ...KETO_RECIPES,
 ];
 
-export const ALL_FOODS = [...NIGERIAN_FOOD_DATABASE];
+export const ALL_FOODS = [...KETO_FOOD_DATABASE];
 
 export const MOCK_EXERCISES: Exercise[] = [
   // --- TECH NECK RELIEF ---
@@ -293,17 +274,3 @@ export const MOCK_EXERCISES: Exercise[] = [
     category: 'Home'
   }
 ];
-
-export const MARKET_INFO = {
-  online: [
-    { name: 'Jumia Food', url: 'https://food.jumia.com.ng' },
-    { name: 'Konga Food', url: 'https://www.konga.com/category/konga-groceries' },
-    { name: 'FoodLocker', url: 'https://www.foodlocker.com' }
-  ],
-  localMarkets: [
-    { city: 'Lagos', name: 'Mile 12 Market', specialty: 'Vegetables & Grains' },
-    { city: 'Lagos', name: 'Balogun Market', specialty: 'Meat & Spices' },
-    { city: 'Kano', name: 'Kurmi Market', specialty: 'Traditional spices & Kilishi' },
-    { city: 'Kano', name: 'Sabon Gari Market', specialty: 'General Groceries' }
-  ]
-};

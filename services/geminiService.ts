@@ -2,7 +2,8 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { UserProfile, DailyLog } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Fix: Strictly follow initialization guidelines for GoogleGenAI
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getAIHealthAdvice = async (query: string, userProfile: UserProfile, dailyLog: DailyLog) => {
   try {
@@ -36,7 +37,6 @@ CORE RESPONSIBILITIES:
 4. Explain ketosis science simply.
 5. Offer motivation and emotional support.
 6. Exercise recommendations appropriate for user's category (${userProfile.userCategory}).
-7. Address Nigerian/African food-specific queries with local alternatives (e.g., cauliflower swallow instead of garri).
 
 PERSONALITY: Warm, encouraging, non-judgmental. Use simple language. Celebrate small wins.
 

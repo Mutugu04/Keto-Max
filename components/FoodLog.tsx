@@ -1,7 +1,6 @@
 
 import React, { useState, useRef, useMemo } from 'react';
 import { DailyLog, FoodItem, UserProfile } from '../types';
-import { scanMealFromImage } from '../services/geminiService';
 import { ALL_FOODS } from '../constants';
 import FoodScanner from './FoodScanner';
 import VoiceInterface from './VoiceInterface';
@@ -21,10 +20,7 @@ const FoodLog: React.FC<FoodLogProps> = ({ dailyLog, setDailyLog, onBack, profil
     if (!search.trim()) return [];
     const lower = search.toLowerCase();
     return ALL_FOODS.filter(f => 
-      f.name.toLowerCase().includes(lower) || 
-      f.localNames?.yoruba?.toLowerCase().includes(lower) ||
-      f.localNames?.igbo?.toLowerCase().includes(lower) ||
-      f.localNames?.hausa?.toLowerCase().includes(lower)
+      f.name.toLowerCase().includes(lower)
     ).slice(0, 5);
   }, [search]);
 
@@ -43,37 +39,37 @@ const FoodLog: React.FC<FoodLogProps> = ({ dailyLog, setDailyLog, onBack, profil
   };
 
   return (
-    <div className="p-4 space-y-6">
+    <div className="p-6 space-y-8 animate-fade-in pb-32">
       <header className="flex items-center gap-4">
-        <button onClick={onBack} className="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-forest transition-colors">
-          <i className="fa-solid fa-arrow-left text-lg"></i>
+        <button onClick={onBack} className="w-12 h-12 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center justify-center text-gray-400">
+          <i className="fa-solid fa-arrow-left"></i>
         </button>
-        <h1 className="text-xl font-bold text-gray-800">Nutrition & Activity</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Nutrition & Activity</h1>
       </header>
 
       {/* Main Search and Scan Block */}
-      <div className="space-y-3">
+      <div className="space-y-4">
         <div className="relative group">
-          <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-forest"></i>
+          <i className="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-forest transition-colors"></i>
           <input 
             type="text" 
-            placeholder="Search database..."
-            className="w-full p-4 pl-12 bg-white rounded-2xl border border-gray-100 shadow-sm outline-none focus:ring-2 focus:ring-forest transition-all"
+            placeholder="Search food database..."
+            className="w-full p-5 pl-14 bg-white rounded-3xl border border-gray-100 shadow-sm outline-none focus:ring-4 focus:ring-forest/5 transition-all font-medium"
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
           {/* Search Results Dropdown */}
           {searchResults.length > 0 && (
-            <div className="absolute top-16 left-0 right-0 z-50 bg-white border border-gray-100 rounded-2xl shadow-2xl overflow-hidden mt-1">
+            <div className="absolute top-20 left-0 right-0 z-50 bg-white border border-gray-100 rounded-[32px] shadow-2xl overflow-hidden mt-1 p-2">
               {searchResults.map(f => (
                 <button 
                   key={f.id}
                   onClick={() => handleAddFood(f)}
-                  className="w-full p-4 flex justify-between items-center hover:bg-gray-50 border-b border-gray-50 last:border-0"
+                  className="w-full p-4 flex justify-between items-center hover:bg-forest/5 rounded-2xl transition-colors"
                 >
                   <div className="text-left">
                     <div className="font-bold text-sm text-gray-800">{f.name}</div>
-                    <div className="text-[10px] text-gray-400">{f.servingSize} • {f.calories} kCal</div>
+                    <div className="text-[10px] text-gray-400 font-bold uppercase">{f.servingSize} • {f.calories} kCal</div>
                   </div>
                   <div className="text-right">
                     <span className="text-xs font-bold text-forest">{f.netCarbs}g Net</span>
@@ -84,65 +80,65 @@ const FoodLog: React.FC<FoodLogProps> = ({ dailyLog, setDailyLog, onBack, profil
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <button 
             onClick={() => setActiveScanner('PHOTO')}
-            className="flex items-center justify-center gap-3 p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-forest/30 transition-all group active:scale-95"
+            className="flex flex-col items-center justify-center gap-3 p-6 bg-white border border-gray-100 rounded-[32px] shadow-sm hover:shadow-lg transition-all group active:scale-95"
           >
-            <div className="w-8 h-8 rounded-xl bg-forest/10 text-forest flex items-center justify-center group-hover:bg-forest group-hover:text-white transition-colors">
-              <i className="fa-solid fa-camera-viewfinder"></i>
+            <div className="w-12 h-12 rounded-2xl bg-forest/5 text-forest flex items-center justify-center group-hover:bg-forest group-hover:text-white transition-all">
+              <i className="fa-solid fa-camera-viewfinder text-xl"></i>
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-700">AI Scan</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">AI Vision Scan</span>
           </button>
           
           <button 
             onClick={() => setActiveScanner('VOICE')}
-            className="flex items-center justify-center gap-3 p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-forest/30 transition-all group active:scale-95"
+            className="flex flex-col items-center justify-center gap-3 p-6 bg-white border border-gray-100 rounded-[32px] shadow-sm hover:shadow-lg transition-all group active:scale-95"
           >
-            <div className="w-8 h-8 rounded-xl bg-amber/10 text-amber flex items-center justify-center group-hover:bg-amber group-hover:text-white transition-colors">
-              <i className="fa-solid fa-microphone"></i>
+            <div className="w-12 h-12 rounded-2xl bg-amber/5 text-amber flex items-center justify-center group-hover:bg-amber group-hover:text-white transition-all">
+              <i className="fa-solid fa-microphone text-xl"></i>
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-700">Voice</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Voice Log</span>
           </button>
         </div>
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-bold text-gray-800 flex justify-between items-center">
+        <h2 className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-2 flex justify-between items-center">
           Today's Consumption
-          <span className="text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-md">{dailyLog.foods.length} items logged</span>
+          <span className="bg-gray-100 px-2 py-1 rounded-md">{dailyLog.foods.length} items</span>
         </h2>
         
         {dailyLog.foods.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-[32px] border border-dashed border-gray-200">
-            <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
-              <i className="fa-solid fa-plate-wheat text-3xl text-gray-100"></i>
+          <div className="text-center py-20 bg-white rounded-[40px] border border-dashed border-gray-200">
+            <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i className="fa-solid fa-plate-wheat text-4xl text-gray-200"></i>
             </div>
-            <p className="text-sm font-bold text-gray-300">Nothing logged yet</p>
+            <p className="text-sm font-bold text-gray-400">Start logging your keto day</p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {dailyLog.foods.map((food, idx) => (
-              <div key={idx} className="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex justify-between items-center group">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gray-50 rounded-2xl flex items-center justify-center text-forest">
-                    <i className="fa-solid fa-bowl-food text-sm"></i>
+              <div key={idx} className="bg-white p-5 rounded-[32px] shadow-sm border border-gray-50 flex justify-between items-center group transition-all hover:shadow-md animate-slide-in-up" style={{ animationDelay: `${idx * 0.05}s` }}>
+                <div className="flex items-center gap-5">
+                  <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-forest shadow-inner">
+                    <i className="fa-solid fa-bowl-food"></i>
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-gray-800">{food.name}</h3>
                     <p className="text-[10px] text-gray-400 font-bold uppercase">{food.servingSize} • {food.calories} kCal</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-5">
                   <div className="text-right">
                     <div className="text-sm font-bold text-forest">{food.netCarbs}g</div>
-                    <div className="text-[10px] text-gray-400 uppercase font-bold">Net Carbs</div>
+                    <div className="text-[10px] text-gray-300 uppercase font-bold tracking-tighter">Net Carbs</div>
                   </div>
                   <button 
                     onClick={() => setDailyLog(prev => ({...prev, foods: prev.foods.filter((_, i) => i !== idx)}))}
-                    className="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-red-400 transition-colors"
+                    className="w-10 h-10 flex items-center justify-center text-gray-200 hover:text-red-400 transition-colors"
                   >
-                    <i className="fa-solid fa-xmark"></i>
+                    <i className="fa-solid fa-circle-xmark"></i>
                   </button>
                 </div>
               </div>
@@ -151,28 +147,29 @@ const FoodLog: React.FC<FoodLogProps> = ({ dailyLog, setDailyLog, onBack, profil
         )}
       </div>
 
-      {/* Frequent Foods - Quick Log */}
-      <div className="bg-white rounded-[32px] p-6 shadow-sm border border-gray-100">
-        <h3 className="font-bold text-gray-800 mb-4 flex items-center justify-between">
-          <span><i className="fa-solid fa-clock-rotate-left text-amber mr-2"></i> Quick Log</span>
-          <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Recent & Faves</span>
+      {/* Quick Log Redesign */}
+      <div className="bg-white rounded-[40px] p-8 shadow-sm border border-gray-100">
+        <h3 className="text-sm font-bold text-gray-800 mb-6 flex items-center justify-between">
+          <span><i className="fa-solid fa-fire-flame-curved text-amber mr-2"></i> Frequent Foods</span>
+          <span className="text-[10px] text-gray-300 font-bold uppercase tracking-widest">Instant log</span>
         </h3>
-        <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+        <div className="grid grid-cols-2 gap-3">
            {[
-             { name: 'Cauli-Rice', carbs: 3 },
-             { name: 'Egusi Soup', carbs: 8 },
-             { name: 'Suya', carbs: 1 },
-             { name: 'Boiled Egg', carbs: 0.5 }
+             { name: 'Avocado', carbs: 2, icon: '🥑' },
+             { name: 'Boiled Egg', carbs: 0.6, icon: '🥚' },
+             { name: 'Macadamias', carbs: 5, icon: '🥜' },
+             { name: 'Cheddar', carbs: 1.3, icon: '🧀' }
            ].map((f, i) => (
-             <button key={i} className="flex-shrink-0 bg-gray-50 border border-gray-100 p-4 rounded-3xl text-center min-w-[100px] active:scale-95 transition-all">
-               <div className="text-xs font-bold text-gray-700 mb-1">{f.name}</div>
+             <button key={i} className="flex flex-col items-center bg-gray-50 border border-transparent hover:border-forest/20 p-5 rounded-3xl transition-all active:scale-95 group">
+               <span className="text-2xl mb-2 group-hover:scale-110 transition-transform">{f.icon}</span>
+               <div className="text-[11px] font-bold text-gray-700 mb-1">{f.name}</div>
                <div className="text-[10px] font-bold text-forest">{f.carbs}g Net</div>
              </button>
            ))}
         </div>
       </div>
 
-      <div className="h-20"></div>
+      <div className="h-24"></div>
 
       {activeScanner === 'PHOTO' && (
         <FoodScanner 
